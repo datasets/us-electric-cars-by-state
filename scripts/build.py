@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 URL = "https://afdc.energy.gov/vehicle-registration"
 UA = "DataHub (+https://datahub.io)"
 FIRST = 2016
+PAGE_YEAR = 2025  # last year the page's text, chart titles and state chart describe; raise it when you update them
 # source heading -> our label
 FUELS = {
     "Electric (EV)": "Electric",
@@ -94,6 +95,8 @@ def main():
     menu = re.search(r'<select id="year".*?</select>', fetch(URL), re.S).group(0)
     years = sorted(int(y) for y in re.findall(r'value="(\d{4})"', menu))
     assert years[0] == FIRST and years == list(range(FIRST, years[-1] + 1)) and years[-1] >= 2025, f"years are {years}"
+    # stop, so nothing is committed, until someone updates the page for the new year
+    assert years[-1] <= PAGE_YEAR, f"{years[-1]} is out: update README, description, chart titles, labels and the state chart, then PAGE_YEAR"
     by_state, national, by_fuel = [], [], []
     for year in years:
         page = fetch(f"{URL}?year={year}")
