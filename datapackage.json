@@ -1,0 +1,1391 @@
+{
+  "name": "us-electric-cars-by-state",
+  "title": "Electric Cars by US State since 2016",
+  "description": "Almost one in three US electric cars is in California, down from one in two in 2016. Electric cars, plug-in hybrids and all cars and light trucks registered in each state every year from 2016 to 2025, with the share that is electric.",
+  "keywords": [
+    "electric cars by state",
+    "EV registrations by state",
+    "electric vehicles in the US",
+    "how many electric cars are in California",
+    "EV share by state",
+    "plug-in hybrids by state",
+    "car registrations by state and fuel type",
+    "number of electric cars in the US"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Department of Energy: government information on its websites is in the public domain; credit is requested",
+      "path": "https://www.energy.gov/web-policies"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Department of Energy, Alternative Fuels Data Center: Vehicle Registration Counts by State (derived by the National Laboratory of the Rockies with data from Experian Information Solutions)",
+      "path": "https://afdc.energy.gov/vehicle-registration"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 540,
+    "gate": {
+      "maxKeyLoss": 0,
+      "resources": {
+        "electric-cars-by-state": {
+          "key": [
+            "year",
+            "state"
+          ],
+          "dateField": "year",
+          "minRows": 510
+        },
+        "electric-cars-us": {
+          "key": "year",
+          "dateField": "year",
+          "minRows": 10
+        },
+        "vehicles-by-state-and-fuel": {
+          "key": [
+            "year",
+            "state",
+            "fuel"
+          ],
+          "dateField": "year",
+          "minRows": 6120
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "electric-cars-by-state",
+      "path": "data/electric-cars-by-state.csv",
+      "title": "Electric cars, plug-in hybrids and all cars and light trucks by state and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "state"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the count. The source says counts run \"through the selected year\", so read it as the end of the year."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State name, or District of Columbia."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter postal code of the state."
+          },
+          {
+            "name": "electric",
+            "type": "integer",
+            "description": "Battery-electric cars and light trucks registered, to the nearest 100. Plug-in hybrids are not included."
+          },
+          {
+            "name": "plug_in_hybrid",
+            "type": "integer",
+            "description": "Plug-in hybrid cars and light trucks registered, to the nearest 100."
+          },
+          {
+            "name": "all_vehicles",
+            "type": "integer",
+            "description": "All cars and light trucks registered, whatever the fuel: the sum of the source's 12 fuel columns, including unknown fuel."
+          },
+          {
+            "name": "electric_share_percent",
+            "type": "number",
+            "description": "Battery-electric cars as a percentage of all_vehicles. Calculated by DataHub."
+          },
+          {
+            "name": "share_of_us_electric_percent",
+            "type": "number",
+            "description": "The state's battery-electric cars as a percentage of all those in the US. Calculated by DataHub."
+          },
+          {
+            "name": "share_of_us_vehicles_percent",
+            "type": "number",
+            "description": "The state's cars and light trucks as a percentage of all those in the US. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "electric-cars-us",
+      "path": "data/electric-cars-us.csv",
+      "title": "Electric cars, plug-in hybrids and all cars and light trucks in the US by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the count. The source says counts run \"through the selected year\", so read it as the end of the year."
+          },
+          {
+            "name": "electric",
+            "type": "integer",
+            "description": "Battery-electric cars and light trucks registered, to the nearest 100. Plug-in hybrids are not included."
+          },
+          {
+            "name": "plug_in_hybrid",
+            "type": "integer",
+            "description": "Plug-in hybrid cars and light trucks registered, to the nearest 100."
+          },
+          {
+            "name": "all_vehicles",
+            "type": "integer",
+            "description": "All cars and light trucks registered, whatever the fuel: the sum of the source's 12 fuel columns, including unknown fuel."
+          },
+          {
+            "name": "electric_share_percent",
+            "type": "number",
+            "description": "Battery-electric cars as a percentage of all_vehicles. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vehicles-by-state-and-fuel",
+      "path": "data/vehicles-by-state-and-fuel.csv",
+      "title": "Cars and light trucks by state, year and fuel",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "state",
+          "fuel"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the count. The source says counts run \"through the selected year\", so read it as the end of the year."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State name, or District of Columbia."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter postal code of the state."
+          },
+          {
+            "name": "fuel",
+            "type": "string",
+            "description": "Fuel or drive type: the source's 12 groups. The groups changed between 2020 and 2021."
+          },
+          {
+            "name": "vehicles",
+            "type": "integer",
+            "description": "Cars and light trucks registered, to the nearest 100."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "california-share",
+      "title": "California had 50% of US electric cars in 2016 and 32% in 2025",
+      "description": "California's share of battery-electric cars registered in the US at the end of each year, next to its share of all cars and light trucks.",
+      "resources": [
+        "electric-cars-by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.state == 'California'"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_electric_percent)",
+                "as": "ev"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_vehicles_percent)",
+                "as": "allcars"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "fold": [
+                  "ev",
+                  "allcars"
+                ],
+                "as": [
+                  "k",
+                  "v"
+                ]
+              },
+              {
+                "calculate": "datum.k == 'ev' ? 'Share of US electric cars' : 'Share of all US cars and light trucks'",
+                "as": "series"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.6
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "End of year",
+                  "format": "d",
+                  "tickCount": 10,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2015.7,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "California's share of the US total (%)",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    56
+                  ],
+                  "nice": false
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Share of US electric cars",
+                    "Share of all US cars and light trucks"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "series",
+                  "title": "California's"
+                },
+                {
+                  "field": "yr",
+                  "title": "End of",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Share (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.state == 'California'"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_electric_percent)",
+                "as": "ev"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_vehicles_percent)",
+                "as": "allcars"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "fold": [
+                  "ev",
+                  "allcars"
+                ],
+                "as": [
+                  "k",
+                  "v"
+                ]
+              },
+              {
+                "calculate": "datum.k == 'ev' ? 'Share of US electric cars' : 'Share of all US cars and light trucks'",
+                "as": "series"
+              },
+              {
+                "filter": "datum.k == 'ev' && datum.yr == 2016"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -14,
+              "dx": 0,
+              "align": "center",
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "text": "50%"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "End of year",
+                  "format": "d",
+                  "tickCount": 10,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2015.7,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "California's share of the US total (%)",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    56
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.state == 'California'"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_electric_percent)",
+                "as": "ev"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_vehicles_percent)",
+                "as": "allcars"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "fold": [
+                  "ev",
+                  "allcars"
+                ],
+                "as": [
+                  "k",
+                  "v"
+                ]
+              },
+              {
+                "calculate": "datum.k == 'ev' ? 'Share of US electric cars' : 'Share of all US cars and light trucks'",
+                "as": "series"
+              },
+              {
+                "filter": "datum.k == 'ev' && datum.yr == 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -14,
+              "dx": 0,
+              "align": "right",
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "text": "32%"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "End of year",
+                  "format": "d",
+                  "tickCount": 10,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2015.7,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "California's share of the US total (%)",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    56
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.state == 'California'"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_electric_percent)",
+                "as": "ev"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_vehicles_percent)",
+                "as": "allcars"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "fold": [
+                  "ev",
+                  "allcars"
+                ],
+                "as": [
+                  "k",
+                  "v"
+                ]
+              },
+              {
+                "calculate": "datum.k == 'ev' ? 'Share of US electric cars' : 'Share of all US cars and light trucks'",
+                "as": "series"
+              },
+              {
+                "filter": "datum.k == 'allcars' && datum.yr == 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -12,
+              "dx": 0,
+              "align": "right",
+              "fontSize": 13,
+              "fontWeight": "normal",
+              "color": "#6b7280",
+              "text": "13%"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "End of year",
+                  "format": "d",
+                  "tickCount": 10,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2015.7,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "California's share of the US total (%)",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    56
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.state == 'California'"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_electric_percent)",
+                "as": "ev"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_vehicles_percent)",
+                "as": "allcars"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "fold": [
+                  "ev",
+                  "allcars"
+                ],
+                "as": [
+                  "k",
+                  "v"
+                ]
+              },
+              {
+                "calculate": "datum.k == 'ev' ? 'Share of US electric cars' : 'Share of all US cars and light trucks'",
+                "as": "series"
+              },
+              {
+                "filter": "datum.k == 'ev' && datum.yr == 2021"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -26,
+              "dx": 10,
+              "align": "left",
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "text": "Electric cars"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "End of year",
+                  "format": "d",
+                  "tickCount": 10,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2015.7,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "California's share of the US total (%)",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    56
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.state == 'California'"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_electric_percent)",
+                "as": "ev"
+              },
+              {
+                "calculate": "toNumber(datum.share_of_us_vehicles_percent)",
+                "as": "allcars"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "fold": [
+                  "ev",
+                  "allcars"
+                ],
+                "as": [
+                  "k",
+                  "v"
+                ]
+              },
+              {
+                "calculate": "datum.k == 'ev' ? 'Share of US electric cars' : 'Share of all US cars and light trucks'",
+                "as": "series"
+              },
+              {
+                "filter": "datum.k == 'allcars' && datum.yr == 2021"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -14,
+              "dx": 0,
+              "align": "center",
+              "fontSize": 13,
+              "fontWeight": "normal",
+              "color": "#6b7280",
+              "text": "All cars and light trucks"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "End of year",
+                  "format": "d",
+                  "tickCount": 10,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2015.7,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "California's share of the US total (%)",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    56
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "electric-share-by-state",
+      "title": "In California 4.8% of cars are electric; in North Dakota it is 0.2%",
+      "description": "Battery-electric cars as a share of all cars and light trucks registered in each state at the end of 2025. The dashed line is the US average, 1.9%.",
+      "resources": [
+        "electric-cars-by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 16
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "calculate": "toNumber(datum.all_vehicles)",
+                "as": "t"
+              },
+              {
+                "calculate": "100 * datum.n / datum.t",
+                "as": "s"
+              }
+            ],
+            "mark": {
+              "type": "bar",
+              "height": 11
+            },
+            "encoding": {
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "sort": [
+                  "California",
+                  "District of Columbia",
+                  "Washington",
+                  "Nevada",
+                  "Hawaii",
+                  "Colorado",
+                  "New Jersey",
+                  "Oregon",
+                  "Maryland",
+                  "Florida",
+                  "Utah",
+                  "Arizona",
+                  "Vermont",
+                  "Massachusetts",
+                  "New York",
+                  "Delaware",
+                  "Virginia",
+                  "Connecticut",
+                  "Georgia",
+                  "Illinois",
+                  "Texas",
+                  "North Carolina",
+                  "Michigan",
+                  "Rhode Island",
+                  "Minnesota",
+                  "New Hampshire",
+                  "Pennsylvania",
+                  "Maine",
+                  "Ohio",
+                  "Tennessee",
+                  "New Mexico",
+                  "Missouri",
+                  "Wisconsin",
+                  "Indiana",
+                  "Alaska",
+                  "Kansas",
+                  "South Carolina",
+                  "Idaho",
+                  "Montana",
+                  "Oklahoma",
+                  "Louisiana",
+                  "Nebraska",
+                  "Kentucky",
+                  "Alabama",
+                  "Iowa",
+                  "Arkansas",
+                  "West Virginia",
+                  "South Dakota",
+                  "Wyoming",
+                  "Mississippi",
+                  "North Dakota"
+                ],
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelLimit": 150
+                }
+              },
+              "x": {
+                "field": "s",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Electric cars as a share of all cars and light trucks, end of 2025 (%)",
+                  "values": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    5.2
+                  ],
+                  "nice": false
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.state == 'California' || datum.state == 'North Dakota'",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "State"
+                },
+                {
+                  "field": "s",
+                  "title": "Electric share (%)",
+                  "format": ".2f"
+                },
+                {
+                  "field": "n",
+                  "title": "Electric cars",
+                  "format": ","
+                },
+                {
+                  "field": "t",
+                  "title": "All cars and light trucks",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "calculate": "toNumber(datum.all_vehicles)",
+                "as": "t"
+              },
+              {
+                "calculate": "100 * datum.n / datum.t",
+                "as": "s"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "sum",
+                    "field": "n",
+                    "as": "n"
+                  },
+                  {
+                    "op": "sum",
+                    "field": "t",
+                    "as": "t"
+                  }
+                ]
+              },
+              {
+                "calculate": "100 * datum.n / datum.t",
+                "as": "s"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#111827",
+              "strokeWidth": 1.2
+            },
+            "encoding": {
+              "x": {
+                "field": "s",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Electric cars as a share of all cars and light trucks, end of 2025 (%)",
+                  "values": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    5.2
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "calculate": "toNumber(datum.all_vehicles)",
+                "as": "t"
+              },
+              {
+                "calculate": "100 * datum.n / datum.t",
+                "as": "s"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 11,
+              "color": "white",
+              "stroke": "white",
+              "strokeWidth": 5
+            },
+            "encoding": {
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "sort": [
+                  "California",
+                  "District of Columbia",
+                  "Washington",
+                  "Nevada",
+                  "Hawaii",
+                  "Colorado",
+                  "New Jersey",
+                  "Oregon",
+                  "Maryland",
+                  "Florida",
+                  "Utah",
+                  "Arizona",
+                  "Vermont",
+                  "Massachusetts",
+                  "New York",
+                  "Delaware",
+                  "Virginia",
+                  "Connecticut",
+                  "Georgia",
+                  "Illinois",
+                  "Texas",
+                  "North Carolina",
+                  "Michigan",
+                  "Rhode Island",
+                  "Minnesota",
+                  "New Hampshire",
+                  "Pennsylvania",
+                  "Maine",
+                  "Ohio",
+                  "Tennessee",
+                  "New Mexico",
+                  "Missouri",
+                  "Wisconsin",
+                  "Indiana",
+                  "Alaska",
+                  "Kansas",
+                  "South Carolina",
+                  "Idaho",
+                  "Montana",
+                  "Oklahoma",
+                  "Louisiana",
+                  "Nebraska",
+                  "Kentucky",
+                  "Alabama",
+                  "Iowa",
+                  "Arkansas",
+                  "West Virginia",
+                  "South Dakota",
+                  "Wyoming",
+                  "Mississippi",
+                  "North Dakota"
+                ],
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelLimit": 150
+                }
+              },
+              "x": {
+                "field": "s",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Electric cars as a share of all cars and light trucks, end of 2025 (%)",
+                  "values": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    5.2
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "s",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "calculate": "toNumber(datum.all_vehicles)",
+                "as": "t"
+              },
+              {
+                "calculate": "100 * datum.n / datum.t",
+                "as": "s"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 11,
+              "color": "#374151"
+            },
+            "encoding": {
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "sort": [
+                  "California",
+                  "District of Columbia",
+                  "Washington",
+                  "Nevada",
+                  "Hawaii",
+                  "Colorado",
+                  "New Jersey",
+                  "Oregon",
+                  "Maryland",
+                  "Florida",
+                  "Utah",
+                  "Arizona",
+                  "Vermont",
+                  "Massachusetts",
+                  "New York",
+                  "Delaware",
+                  "Virginia",
+                  "Connecticut",
+                  "Georgia",
+                  "Illinois",
+                  "Texas",
+                  "North Carolina",
+                  "Michigan",
+                  "Rhode Island",
+                  "Minnesota",
+                  "New Hampshire",
+                  "Pennsylvania",
+                  "Maine",
+                  "Ohio",
+                  "Tennessee",
+                  "New Mexico",
+                  "Missouri",
+                  "Wisconsin",
+                  "Indiana",
+                  "Alaska",
+                  "Kansas",
+                  "South Carolina",
+                  "Idaho",
+                  "Montana",
+                  "Oklahoma",
+                  "Louisiana",
+                  "Nebraska",
+                  "Kentucky",
+                  "Alabama",
+                  "Iowa",
+                  "Arkansas",
+                  "West Virginia",
+                  "South Dakota",
+                  "Wyoming",
+                  "Mississippi",
+                  "North Dakota"
+                ],
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelLimit": 150
+                }
+              },
+              "x": {
+                "field": "s",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Electric cars as a share of all cars and light trucks, end of 2025 (%)",
+                  "values": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    5.2
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "s",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "toNumber(datum.electric)",
+                "as": "n"
+              },
+              {
+                "calculate": "toNumber(datum.all_vehicles)",
+                "as": "t"
+              },
+              {
+                "calculate": "100 * datum.n / datum.t",
+                "as": "s"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "sum",
+                    "field": "n",
+                    "as": "n"
+                  },
+                  {
+                    "op": "sum",
+                    "field": "t",
+                    "as": "t"
+                  }
+                ]
+              },
+              {
+                "calculate": "100 * datum.n / datum.t",
+                "as": "s"
+              },
+              {
+                "calculate": "'West Virginia'",
+                "as": "state"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "text": "US average 1.9%"
+            },
+            "encoding": {
+              "x": {
+                "field": "s",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Electric cars as a share of all cars and light trucks, end of 2025 (%)",
+                  "values": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    5.2
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "sort": [
+                  "California",
+                  "District of Columbia",
+                  "Washington",
+                  "Nevada",
+                  "Hawaii",
+                  "Colorado",
+                  "New Jersey",
+                  "Oregon",
+                  "Maryland",
+                  "Florida",
+                  "Utah",
+                  "Arizona",
+                  "Vermont",
+                  "Massachusetts",
+                  "New York",
+                  "Delaware",
+                  "Virginia",
+                  "Connecticut",
+                  "Georgia",
+                  "Illinois",
+                  "Texas",
+                  "North Carolina",
+                  "Michigan",
+                  "Rhode Island",
+                  "Minnesota",
+                  "New Hampshire",
+                  "Pennsylvania",
+                  "Maine",
+                  "Ohio",
+                  "Tennessee",
+                  "New Mexico",
+                  "Missouri",
+                  "Wisconsin",
+                  "Indiana",
+                  "Alaska",
+                  "Kansas",
+                  "South Carolina",
+                  "Idaho",
+                  "Montana",
+                  "Oklahoma",
+                  "Louisiana",
+                  "Nebraska",
+                  "Kentucky",
+                  "Alabama",
+                  "Iowa",
+                  "Arkansas",
+                  "West Virginia",
+                  "South Dakota",
+                  "Wyoming",
+                  "Mississippi",
+                  "North Dakota"
+                ],
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelLimit": 150
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
